@@ -1,0 +1,82 @@
+[
+  {
+    "id": "valu",
+    "name": "Valu",
+    "type": "bnpl",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": null,
+    "source_url": "https://www.valu.com.eg/pdfs/Earnings%20Report%201H25.pdf",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "contact",
+    "name": "Contact",
+    "type": "bnpl",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": null,
+    "source_url": "https://contact.eg/en/products/contact-now?lang=ar",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "souhoola",
+    "name": "Souhoola",
+    "type": "bnpl",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": null,
+    "source_url": "https://www.souhoola.com/faq",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "sympl",
+    "name": "Sympl",
+    "type": "bnpl",
+    "admin_fee_pct": null,
+    "markup_range": [0, 0],
+    "early_settlement_rule": "Full early settlement is available through the app by paying the remaining installments with a bank card.",
+    "source_url": "https://sympl.ai/faqs/",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "aman",
+    "name": "AMAN",
+    "type": "bnpl",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": null,
+    "source_url": "https://aman.eg/en/service/get-aman-installment-limit/",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "halan",
+    "name": "Halan",
+    "type": "bnpl",
+    "admin_fee_pct": 0,
+    "markup_range": null,
+    "early_settlement_rule": null,
+    "source_url": "https://halan.com/personal-lending/",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "cib",
+    "name": "CIB",
+    "type": "loan",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": "Published personal-loan schedule: 7% for secured and 10% for unsecured partial/full early settlement; buyouts 10% and 15% respectively, based on the total paid amount. Verify the applicable contract.",
+    "source_url": "https://www.cibeg.com/en/personal/epp/personal",
+    "last_checked": "2026-12-18"
+  },
+  {
+    "id": "banque_misr",
+    "name": "Banque Misr",
+    "type": "loan",
+    "admin_fee_pct": null,
+    "markup_range": null,
+    "early_settlement_rule": "For personal-guarantee loans, the published notice lists a 7% early-payment commission in cash and 12% if paid through another bank. Confirm the basis and applicable contract.",
+    "source_url": "https://www.banquemisr.com/en/Home/SMEs/Retail-Banking/Pages/Personal-Loan?sc_lang=ar-EG",
+    "last_checked": "2026-12-18"
+  }
+]
