@@ -3,7 +3,6 @@ import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import AppSidebar from '@/components/layout/AppSidebar.vue'
-import TopBar from '@/components/layout/TopBar.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useAdvisorStore } from '@/stores/advisor'
 import { useUiStore } from '@/stores/ui'
@@ -33,7 +32,6 @@ const background = computed(() => {
   <div class="flex h-dvh overflow-hidden bg-page text-ink">
     <AppSidebar :collapsed="collapsed" @toggle="toggleSidebar" />
     <main :class="['flex min-h-0 min-w-0 flex-1 flex-col', background]">
-      <div class="flex flex-none justify-end px-5 pt-3"><TopBar /></div>
       <div class="flex min-h-0 flex-1 flex-col"><slot /></div>
     </main>
   </div>

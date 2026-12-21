@@ -143,7 +143,7 @@ async function confirmDelete() {
       </div>
       <div class="col-span-12 grid grid-rows-2 gap-2.5 lg:col-span-4">
         <BaseCard class="h-full" :title="t('dashboard.incomeUsed')">
-          <IncomeRing :dti="summary.dti" :risk="summary.risk_level" />
+          <div class="flex flex-1 items-center justify-center"><IncomeRing :dti="summary.dti" :risk="summary.risk_level" /></div>
           <h3 class="mb-2 mt-4 text-sm font-bold text-ink">{{ t('dashboard.payOrder') }}</h3>
           <StrategyBars v-if="plan.strategies" :avalanche="plan.strategies.avalanche" :snowball="plan.strategies.snowball" :recommended="plan.strategies.recommended" />
         </BaseCard>

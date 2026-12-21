@@ -62,7 +62,7 @@ const option = computed<EChartsOption>(() => {
 </script>
 
 <template>
-  <div class="h-[190px] w-full">
+  <div class="min-h-[190px] w-full flex-1">
     <VChart :option="option" autoresize class="size-full" role="img" :aria-label="t('dashboard.chartLabel')" />
   </div>
 </template>
