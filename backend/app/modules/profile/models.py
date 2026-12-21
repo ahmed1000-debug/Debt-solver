@@ -14,4 +14,5 @@ class Profile(Base):
     monthly_income: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, default=0)
     monthly_essentials: Mapped[float] = mapped_column(Numeric(14, 2), nullable=False, default=0)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="EGP")
+    goal: Mapped[str] = mapped_column(String(10), nullable=False, default="cheapest")
     onboarding_done: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)

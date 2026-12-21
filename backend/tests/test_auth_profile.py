@@ -50,7 +50,7 @@ def test_profile_defaults(client, auth_header):
     r = client.get("/profile", headers=auth_header)
     assert r.status_code == 200
     assert r.json() == {"monthly_income": 0, "monthly_essentials": 0, "currency": "EGP",
-                        "onboarding_done": False}
+                        "goal": "cheapest", "onboarding_done": False}
 
 
 def test_profile_create_and_update(client, auth_header):
@@ -62,6 +62,15 @@ def test_profile_create_and_update(client, auth_header):
                    json={"monthly_income": 18000, "monthly_essentials": 6500})
     assert r.json()["monthly_income"] == 18000
     assert client.get("/profile", headers=auth_header).json()["monthly_essentials"] == 6500
+
+
+def test_profile_goal_is_saved_and_validated(client, auth_header):
+    body = {"monthly_income": 15000, "monthly_essentials": 6000}
+    r = client.put("/profile", headers=auth_header, json={**body, "goal": "fastest"})
+    assert r.json()["goal"] == "fastest"
+    assert client.get("/profile", headers=auth_header).json()["goal"] == "fastest"
+    r = client.put("/profile", headers=auth_header, json={**body, "goal": "quickest"})
+    assert r.status_code == 422
 
 
 def test_profile_validation(client, auth_header):

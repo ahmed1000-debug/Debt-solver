@@ -24,6 +24,7 @@ def upsert_profile(db: Session, user_id: int, data: ProfileIn) -> ProfileOut:
         db.add(profile)
     profile.monthly_income = data.monthly_income
     profile.monthly_essentials = data.monthly_essentials
+    profile.goal = data.goal
     profile.onboarding_done = data.onboarding_done
     db.commit()
     db.refresh(profile)

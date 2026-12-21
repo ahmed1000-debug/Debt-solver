@@ -13,7 +13,7 @@ dependencies = [
     "python-jose[cryptography]>=3.3",
     "passlib>=1.7",
     "httpx>=0.27",
-    # Hamza: add the LLM SDK line here.
+    "openai>=1.40",
 ]
 
 [project.optional-dependencies]

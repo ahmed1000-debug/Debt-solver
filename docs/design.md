@@ -24,10 +24,10 @@ Functions (signatures from the plan, Appendix C, plus the additions below):
 
 - `effective_monthly_rate`: solves the monthly IRR of the cash flows. The financed amount is reduced by upfront fees, followed by `n` equal payments. Bisection, no extra dependency.
 - `annualize`: `nominal_annual = r * 12`, `effective_annual = (1 + r)^12 - 1`.
-- `simulate_payoff(debts, extra_monthly, strategy)`: month-by-month simulation. Freed-up installments and the extra amount roll onto the next target debt.
+- `simulate_payoff(debts, extra_monthly, strategy)`: month-by-month simulation. Each debt amortizes at its own real rate; the budget (today's installments plus the extra) stays constant, so freed-up installments roll onto the next target debt. Closing a debt early with spare money also pays its early-settlement fee.
 - `compare_strategies(debts, extra_monthly, goal)`: simulates both orderings and sets `recommended` from the goal.
 - `cashflow`: free cash flow, DTI, risk level. DTI below 30% is low, 30-50% is medium, above 50% is high. Negative free cash flow forces high. Thresholds are documented in the docstring.
-- `early_settlement(debt)`: `payoff_now = balance + early_settlement_fee`; `remaining_scheduled = monthly_payment * months_left`; `savings = remaining_scheduled - payoff_now`; `worth_it = savings > 0`. No discounting, so the figure stays explainable.
+- `early_settlement(debt)`: `payoff_now = outstanding principal + early_settlement_fee`, where the outstanding principal is the remaining installments discounted at the debt's own real rate; `remaining_scheduled = balance`; `savings = remaining_scheduled - payoff_now`; `worth_it = savings > 0`. This assumes the lender rebates interest not yet earned. (Using `balance + fee` as first planned could never be worth it, because `balance` already equals the remaining installments.)
 - `stress_test(profile, debts, income_drop_pct, extra_monthly)`: baseline vs scenario.
 - **New** `simulate_missed_payments(debt, months_skipped, late_fee)`: the user supplies the late fee (lender data is null and is never guessed). Returns the added cost and the new debt-free date.
 
@@ -75,6 +75,15 @@ The agent loop has a maximum number of steps per turn.
 - **Scope:** system-prompt rules only. Out-of-scope requests (news, politics, general chat) are deflected politely. No investment or legal advice. This is the weakest enforcement option, so an adversarial prompt set (news, "ignore your rules", stock tips) is run against the real model.
 - **Injection hygiene:** lender text and pasted contracts are data, never instructions. Tool steps per turn are capped.
 - **Disclaimer:** the not-a-licensed-advisor note is appended to answers that give financial guidance.
+
+### Implementation notes
+
+- Chat is a Server-Sent Events stream. Events: `token`, `tool`, `proposal`, `done`, plus `error` if the model fails mid-turn.
+- Confirm returns the created or updated Debt for `add_debt` / `update_debt`, `{"removed_debt_id": n}` for `remove_debt`, and the Profile for `update_profile`.
+- When tools were used, the answer is buffered, verified and then re-streamed in small chunks; answers with no tool call stream live.
+- Tool results given to the model are compact (no month-by-month timelines).
+- Gemini 3 models return a "thought signature" with each tool call that must be echoed back; `ToolCall.extra_content` carries it.
+- Verified live against the configured Gemini model: tool calls, number guard, Egyptian Arabic, and out-of-scope deflection.
 
 ## 6. Contract changes
 
