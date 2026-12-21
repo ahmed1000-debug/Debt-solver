@@ -124,30 +124,35 @@ async function confirmDelete() {
         :sub="dash.best.value ? t('dashboard.inMonths', { n: dash.best.value.months_to_debt_free }) : undefined"
       />
 
-      <BaseCard class="col-span-12 lg:col-span-8" :title="t('dashboard.balanceOverTime')">
-        <template #action>
-          <span class="flex gap-3 text-xs text-ink2">
-            <span class="flex items-center gap-1"><i class="size-2 rounded-full bg-navy" />{{ t('dashboard.order.avalanche') }}</span>
-            <span class="flex items-center gap-1"><i class="size-2 rounded-full bg-gold" />{{ t('dashboard.order.snowball') }}</span>
-          </span>
-        </template>
-        <PayoffChart v-if="plan.strategies" :avalanche="plan.strategies.avalanche" :snowball="plan.strategies.snowball" />
-        <BaseSkeleton v-else class="h-[190px]" />
-        <PayoffControls v-model:extra="dash.extra.value" v-model:income-drop="dash.incomeDrop.value" :what-if="plan.whatIf" />
-      </BaseCard>
+      <div class="col-span-12 grid grid-rows-2 gap-2.5 lg:col-span-8">
+        <BaseCard class="h-full" :title="t('dashboard.balanceOverTime')">
+          <template #action>
+            <span class="flex gap-3 text-xs text-ink2">
+              <span class="flex items-center gap-1"><i class="size-2 rounded-full bg-navy" />{{ t('dashboard.order.avalanche') }}</span>
+              <span class="flex items-center gap-1"><i class="size-2 rounded-full bg-gold" />{{ t('dashboard.order.snowball') }}</span>
+            </span>
+          </template>
+          <PayoffChart v-if="plan.strategies" :avalanche="plan.strategies.avalanche" :snowball="plan.strategies.snowball" />
+          <BaseSkeleton v-else class="h-[190px]" />
+          <PayoffControls v-model:extra="dash.extra.value" v-model:income-drop="dash.incomeDrop.value" :what-if="plan.whatIf" />
+        </BaseCard>
 
-      <BaseCard class="col-span-12 lg:col-span-4" :title="t('dashboard.incomeUsed')">
-        <IncomeRing :dti="summary.dti" :risk="summary.risk_level" />
-        <h3 class="mb-2 mt-4 text-sm font-bold text-ink">{{ t('dashboard.payOrder') }}</h3>
-        <StrategyBars v-if="plan.strategies" :avalanche="plan.strategies.avalanche" :snowball="plan.strategies.snowball" :recommended="plan.strategies.recommended" />
-      </BaseCard>
+        <BaseCard class="h-full" :title="t('dashboard.trueCost')">
+          <TrueCostList :debts="debts.active" :costs="summary.per_debt" />
+        </BaseCard>
+      </div>
+      <div class="col-span-12 grid grid-rows-2 gap-2.5 lg:col-span-4">
+        <BaseCard class="h-full" :title="t('dashboard.incomeUsed')">
+          <IncomeRing :dti="summary.dti" :risk="summary.risk_level" />
+          <h3 class="mb-2 mt-4 text-sm font-bold text-ink">{{ t('dashboard.payOrder') }}</h3>
+          <StrategyBars v-if="plan.strategies" :avalanche="plan.strategies.avalanche" :snowball="plan.strategies.snowball" :recommended="plan.strategies.recommended" />
+        </BaseCard>
 
-      <BaseCard class="col-span-12 lg:col-span-7" :title="t('dashboard.trueCost')">
-        <TrueCostList :debts="debts.active" :costs="summary.per_debt" />
-      </BaseCard>
-      <BaseCard class="col-span-12 lg:col-span-5" :title="t('dashboard.dueSoon')">
-        <DueSoonList :items="debts.schedule" @pay="payById" />
-      </BaseCard>
+        <BaseCard class="h-full" :title="t('dashboard.dueSoon')">
+          <DueSoonList :items="debts.schedule" @pay="payById" />
+        </BaseCard>
+
+      </div>
 
       <BaseCard class="col-span-12" :title="t('dashboard.yourDebts')">
         <DebtTable :debts="debts.active" :settlements="plan.settlements" @pay="paying = $event" @edit="openEdit" @remove="deleting = $event" />

@@ -1,6 +1,7 @@
 """The tool-calling loop: ask the model, run its tools, repeat, then verify the answer."""
 import json
 import logging
+import time
 from typing import Iterator
 
 from app.modules.advisor.events import (
@@ -14,7 +15,8 @@ from app.modules.advisor.llm import LLMClient, TextDelta, ToolCall, ToolCallsRea
 from app.modules.advisor.tools import ToolContext, ToolRegistry
 
 _FORCE_ANSWER = "Answer the user now with what you already know. Do not call any tool."
-_CHUNK_WORDS = 4
+_CHUNK_WORDS = 2
+_CHUNK_DELAY = 0.03  # seconds between pieces, so a verified answer types out instead of flashing
 _MAX_RETRIES = 2
 _log = logging.getLogger("uvicorn.error")
 
@@ -77,6 +79,7 @@ class AdvisorAgent:
             answer = f"{answer}\n\n{disclaimer(reply_language)}"
             for piece in _chunks(answer):
                 yield TokenEvent(piece)
+                time.sleep(_CHUNK_DELAY)
         yield DoneEvent(answer, tool_log)
 
     def _step(self, transcript: list[dict], tools: list[dict] | None,

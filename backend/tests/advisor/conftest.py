@@ -13,3 +13,8 @@ def use_llm():
         app.dependency_overrides[get_llm_client] = lambda: llm
         return llm
     return install
+
+
+@pytest.fixture(autouse=True)
+def no_typing_delay(monkeypatch):
+    monkeypatch.setattr("app.modules.advisor.agent._CHUNK_DELAY", 0)
