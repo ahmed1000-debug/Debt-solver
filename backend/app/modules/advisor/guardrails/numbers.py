@@ -4,7 +4,9 @@ import re
 from dataclasses import dataclass, field
 
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩٬٫", "0123456789,.")
-_LIST_MARKER = re.compile(r"(?m)^\s*(?:[-*•]\s*)?\d+[.)]\s+")
+# Numbering is not a figure: "1. x", "### 3. x", "**2. x**", "Step 4", "خطوة 2", "Debt #3".
+_LIST_MARKER = re.compile(r"(?m)^[\s>#*_•-]*\d+[.):]\s+")
+_LABEL_NUMBER = re.compile(r"(?i)(?:\bstep|\bphase|\boption|خطوة|الخطوة|مرحلة)\s*\d+|#\d+")
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _ROUNDING_STEPS = (0, 1, 2)
 _ABSOLUTE_TOLERANCE = 0.011
@@ -12,7 +14,8 @@ _ABSOLUTE_TOLERANCE = 0.011
 
 def extract_numbers(text: str) -> list[float]:
     """Every number in `text`, ignoring list numbering and reading Arabic-Indic digits."""
-    cleaned = _LIST_MARKER.sub("", text.translate(_DIGITS))
+    cleaned = text.translate(_DIGITS)
+    cleaned = _LABEL_NUMBER.sub("", _LIST_MARKER.sub("", cleaned))
     return [float(token.replace(",", "")) for token in _NUMBER.findall(cleaned)]
 
 

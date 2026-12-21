@@ -64,7 +64,7 @@ def test_invented_number_triggers_one_retry(client, user, use_llm):
 def test_two_invented_answers_fall_back_to_verified_facts(client, user, use_llm):
     _, headers, _ = user
     use_llm([call_tools(("get_financial_summary", {})),
-             say("You have 99999 EGP free."), say("Really, 88888 EGP free.")])
+             say("You have 99999 EGP free."), say("Really, 88888 EGP free."), say("Still 77777 EGP.")])
     text = answer_text(chat(client, headers, "How much is free?"))
     assert "99999" not in text and "88888" not in text
     assert "summary.free_cash_flow: 7000" in text

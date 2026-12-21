@@ -42,7 +42,7 @@ def test_disclaimer_stays_english_for_an_english_answer_to_an_arabic_question(
 
 def test_fallback_uses_the_language_of_the_rejected_answer(client, headers, use_llm):
     use_llm([call_tools(("get_financial_summary", {})),
-             say("عندك 99999 جنيه فاضلين."), say("برضه 88888 جنيه.")])
+             say("عندك 99999 جنيه فاضلين."), say("برضه 88888 جنيه."), say("لسه 77777 جنيه.")])
     text = answer_text(chat(client, headers, "Tell me my free cash, in Arabic please"))
     assert "مقدرتش أتأكد" in text
     assert "summary.free_cash_flow: 7000" in text

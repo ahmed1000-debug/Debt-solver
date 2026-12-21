@@ -53,3 +53,8 @@ def test_language_detection_falls_back_to_the_default_when_unclear():
     assert detect_language("12345 !?", default="ar") == "ar"
     assert detect_language("", default="en") == "en"
     assert detect_language("ab جج", default="ar") == "ar"
+
+
+def test_headings_bold_numbering_and_labels_are_not_figures():
+    text = "### 3. Timeline\n**2. Pay Debt #3 first**\nStep 4: relax\nخطوة ٥ بعدها\nTotal 300"
+    assert extract_numbers(text) == [300.0]

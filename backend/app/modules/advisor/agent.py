@@ -1,5 +1,6 @@
 """The tool-calling loop: ask the model, run its tools, repeat, then verify the answer."""
 import json
+import logging
 from typing import Iterator
 
 from app.modules.advisor.events import (
@@ -14,6 +15,8 @@ from app.modules.advisor.tools import ToolContext, ToolRegistry
 
 _FORCE_ANSWER = "Answer the user now with what you already know. Do not call any tool."
 _CHUNK_WORDS = 4
+_MAX_RETRIES = 2
+_log = logging.getLogger("uvicorn.error")
 
 
 def _tool_call_message(call: ToolCall) -> dict:
@@ -102,17 +105,22 @@ class AdvisorAgent:
 
     def _verified(self, answer: str, transcript: list[dict], tool_log: list[ToolRecord],
                   known_text: list[str], language: str) -> str:
-        """Return the answer if its numbers are sourced; else one retry, then a safe fallback."""
+        """Return the answer if its numbers are sourced; else up to two retries, then a safe fallback."""
         evidence = [*known_text, *(result_to_evidence(r.result) for r in tool_log)]
         verdict = self._guard.check(answer, evidence)
         if verdict.ok and answer.strip():
             return answer
-        if answer.strip():
+        _log.warning("number guard: unsupported %s in %r", verdict.unsupported, answer[:1500])
+        for _ in range(_MAX_RETRIES):
+            if not answer.strip():
+                break
             transcript += [{"role": "assistant", "content": answer},
                            {"role": "user", "content": retry_request(verdict.unsupported)}]
-            retry = self._collect(transcript)
-            if retry.strip() and self._guard.check(retry, evidence).ok:
-                return retry
+            answer = self._collect(transcript)
+            verdict = self._guard.check(answer, evidence)
+            if answer.strip() and verdict.ok:
+                return answer
+            _log.warning("number guard retry: unsupported %s", verdict.unsupported)
         return fallback_answer(language, [r.result for r in tool_log])
 
     def _collect(self, transcript: list[dict]) -> str:
