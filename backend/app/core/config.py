@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:5173"  # comma-separated
     CREATE_TABLES_ON_STARTUP: bool = True  # dev only; Alembic is the real path
     LLM_API_KEY: str = ""
+    LLM_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     LLM_MODEL: str = ""
 
     @property
