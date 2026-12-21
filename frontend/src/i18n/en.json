@@ -1,0 +1,220 @@
+{
+  "nav": {
+    "newChat": "New chat",
+    "dashboard": "Dashboard",
+    "chats": "Chats",
+    "settings": "Settings",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  },
+  "common": {
+    "egp": "EGP",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Try again",
+    "close": "Close",
+    "months": "{n} months",
+    "monthsShort": "{n} mo",
+    "loading": "Loading"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Switch light or dark"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "chat": {
+    "greeting": "Hi {name}, let's clear some debt",
+    "placeholder": "Ask Dahab AI",
+    "send": "Send",
+    "stop": "Stop",
+    "failed": "The assistant is unavailable right now. Try again in a moment.",
+    "suggestCost": "What do my debts really cost?",
+    "suggestFast": "What's the fastest way out?",
+    "suggestAdd": "Add a new installment",
+    "chatsEmpty": "Your chats will show up here",
+    "loadFailed": "Couldn't open this chat"
+  },
+  "goal": {
+    "label": "Goal",
+    "cheapest": {
+      "title": "Cheapest",
+      "sub": "Lowest total cost"
+    },
+    "fastest": {
+      "title": "Fastest",
+      "sub": "Earliest debt-free date"
+    }
+  },
+  "tools": {
+    "get_financial_summary": "Checked your finances",
+    "list_debts": "Checked your debts",
+    "compare_strategies": "Compared payoff plans",
+    "what_if": "Ran a what-if",
+    "early_settlement": "Checked early payoff",
+    "simulate_missed_payments": "Simulated missed payments",
+    "effective_rate": "Worked out the real rate",
+    "lookup_lender": "Looked up the lender",
+    "propose_add_debt": "Prepared a new debt",
+    "propose_update_debt": "Prepared a change",
+    "propose_remove_debt": "Prepared a removal",
+    "propose_update_profile": "Prepared a profile change",
+    "default": "Checked your data"
+  },
+  "proposal": {
+    "add_debt": "Add debt",
+    "update_debt": "Update debt",
+    "remove_debt": "Remove debt",
+    "update_profile": "Update your details",
+    "confirm": "Confirm",
+    "reject": "Not now",
+    "done": {
+      "add_debt": "Added",
+      "update_debt": "Updated",
+      "remove_debt": "Removed",
+      "update_profile": "Updated"
+    },
+    "dismissed": "Dismissed",
+    "failed": "Couldn't apply this change",
+    "monthly": "You pay monthly",
+    "leftAfter": "Left after bills",
+    "debtFree": "Debt-free in",
+    "perMonthFor": "{amount} a month for {n} months",
+    "income": "Monthly income",
+    "essentials": "Monthly essentials",
+    "goal": "Goal",
+    "balance": "Left to pay"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "askAi": "Ask Dahab AI",
+    "addDebt": "Add debt",
+    "owe": "You owe",
+    "debtsCount": "{n} debts",
+    "payMonthly": "You pay monthly",
+    "leftAfterBills": "Left after bills",
+    "debtFreeBy": "Debt-free by",
+    "inMonths": "in {n} months",
+    "balanceOverTime": "Balance over time",
+    "payExtra": "Pay extra monthly",
+    "incomeDrop": "If income drops",
+    "shortfall": "You would be short {amount} a month",
+    "delay": "Debt-free {n} months later",
+    "incomeUsed": "Income used for debt",
+    "risk": {
+      "low": "Comfortable",
+      "medium": "Tight",
+      "high": "Risky"
+    },
+    "payOrder": "Pay order",
+    "order": {
+      "avalanche": "Highest cost first",
+      "snowball": "Smallest debt first"
+    },
+    "bestForYou": "Best for you",
+    "trueCost": "What each debt really costs",
+    "extra": "{amount} extra",
+    "perYear": "a year",
+    "dueSoon": "Due soon",
+    "inDays": "in {n} days",
+    "today": "today",
+    "daysLate": "{n} days late",
+    "nothingDue": "Nothing due in the next 60 days",
+    "yourDebts": "Your debts",
+    "colDebt": "Debt",
+    "colLeft": "Left",
+    "colMonthly": "Monthly",
+    "colPaid": "Paid",
+    "settleSave": "Pay off now, save {amount}",
+    "pay": "Record payment",
+    "emptyTitle": "Add your first debt",
+    "emptyBody": "Tell us what you owe and we'll show what it really costs and the best way out.",
+    "loadFailed": "Couldn't load your dashboard",
+    "chartLabel": "Money owed month by month for each pay order"
+  },
+  "debt": {
+    "addTitle": "Add debt",
+    "editTitle": "Edit debt",
+    "lender": "Lender",
+    "otherLender": "Other",
+    "type": "Type",
+    "types": {
+      "bnpl": "Installment",
+      "card": "Credit card",
+      "loan": "Personal loan",
+      "store": "Store credit"
+    },
+    "name": "What did you buy?",
+    "namePlaceholder": "iPhone 15",
+    "original": "Price (EGP)",
+    "monthly": "Monthly payment",
+    "totalMonths": "Months in total",
+    "monthsLeft": "Months left",
+    "leftToPay": "Left to pay",
+    "fees": "Fees paid",
+    "earlyFee": "Early payoff fee",
+    "nextDue": "Next payment date",
+    "errName": "Enter what you bought",
+    "errPositive": "Enter an amount above zero",
+    "errMonths": "Enter a whole number of months",
+    "errLeft": "Months left can't be more than the total",
+    "errFees": "Fees must be less than the price",
+    "errNegative": "Can't be negative",
+    "errDate": "Pick a date",
+    "payTitle": "Record payment",
+    "payAmount": "Amount (EGP)",
+    "payDate": "Paid on",
+    "payTooMuch": "That's more than what's left to pay",
+    "deleteTitle": "Delete this debt?",
+    "deleteBody": "{name} will be removed for good.",
+    "added": "{name} added",
+    "updated": "{name} updated",
+    "deleted": "Debt deleted",
+    "paid": "Payment recorded",
+    "errLender": "Enter the lender"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "profile": "Your details",
+    "income": "Monthly income (EGP)",
+    "essentials": "Monthly essentials (EGP)",
+    "essentialsHint": "Rent, food, bills and anything you can't skip",
+    "saved": "Saved",
+    "logout": "Log out",
+    "errIncome": "Income must be above zero",
+    "errEssentials": "Essentials can't be negative"
+  },
+  "auth": {
+    "login": "Log in",
+    "register": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Your name",
+    "demo": "Try the demo account",
+    "toRegister": "New here? Create an account",
+    "toLogin": "Have an account? Log in",
+    "tagline": "See what your installments really cost and find the best way out.",
+    "errEmail": "Enter a valid email",
+    "errPassword": "Use at least 8 characters",
+    "errName": "Enter your name"
+  },
+  "onboarding": {
+    "title": "Let's set things up",
+    "step": "Step {n} of 2",
+    "incomeTitle": "What comes in and what's fixed",
+    "goalTitle": "What matters most to you?",
+    "next": "Next",
+    "back": "Back",
+    "finish": "Start"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "network": "Can't reach the server. Check your connection."
+  }
+}

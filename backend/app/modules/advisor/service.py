@@ -51,6 +51,9 @@ class AdvisorService:
                                        "message": "The assistant is unavailable right now."})
         yield encode_sse("done", {"conversation_id": conversation_id})
 
+    def conversations(self) -> list[dict]:
+        return self._store.summaries()
+
     def history(self, conversation_id: int) -> list[Message]:
         self._store.get(conversation_id)
         return self._store.visible_messages(conversation_id)

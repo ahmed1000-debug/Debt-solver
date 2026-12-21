@@ -6,6 +6,8 @@ from app.core.errors import AppError
 from app.modules.advisor.models import Conversation, Message
 
 HISTORY_LIMIT = 30  # most recent messages replayed to the model
+SUMMARY_LIMIT = 30  # chats listed in the sidebar
+TITLE_LENGTH = 60
 
 
 class ConversationStore:
@@ -34,6 +36,21 @@ class ConversationStore:
         self._db.add(message)
         self._db.commit()
         return message
+
+    def summaries(self, limit: int = SUMMARY_LIMIT) -> list[dict]:
+        """The user's newest chats, each titled by its first question."""
+        query = (select(Conversation).where(Conversation.user_id == self._user_id)
+                 .order_by(Conversation.id.desc()).limit(limit))
+        result = []
+        for conversation in self._db.scalars(query):
+            first = self._db.scalar(
+                select(Message.content)
+                .where(Message.conversation_id == conversation.id, Message.role == "user")
+                .order_by(Message.id).limit(1))
+            if first:  # chats that never got a message are not worth listing
+                result.append({"id": conversation.id, "title": first[:TITLE_LENGTH],
+                               "created_at": conversation.created_at})
+        return result
 
     def visible_messages(self, conversation_id: int) -> list[Message]:
         """User and assistant messages in order (tool runs are kept but not shown)."""

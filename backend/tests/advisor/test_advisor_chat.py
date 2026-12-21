@@ -101,6 +101,18 @@ def test_model_failure_is_reported_as_an_error_event(client, user, use_llm):
     assert events[0][0] == "error" and events[-1][0] == "done"
 
 
+def test_conversation_list_is_newest_first_titled_and_private(client, user, use_llm):
+    _, headers, _ = user
+    for question in ("first question", "second question " + "x" * 80):
+        use_llm([say("Hi.")])
+        chat(client, headers, question)
+    titles = [c["title"] for c in client.get("/advisor/conversations", headers=headers).json()]
+    assert titles[0].startswith("second question") and len(titles[0]) == 60
+    assert titles[1] == "first question"
+    _, other = register(client, "viewer@example.com")
+    assert client.get("/advisor/conversations", headers=other).json() == []
+
+
 def test_conversations_are_private(client, user, use_llm):
     _, headers, _ = user
     use_llm([say("Hi.")])

@@ -1,0 +1,220 @@
+{
+  "nav": {
+    "newChat": "محادثة جديدة",
+    "dashboard": "لوحة التحكم",
+    "chats": "المحادثات",
+    "settings": "الإعدادات",
+    "collapse": "طي القائمة",
+    "expand": "فتح القائمة"
+  },
+  "common": {
+    "egp": "ج.م",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "retry": "حاول تاني",
+    "close": "إغلاق",
+    "months": "{n} شهر",
+    "monthsShort": "{n} شهر",
+    "loading": "جاري التحميل"
+  },
+  "theme": {
+    "label": "المظهر",
+    "light": "فاتح",
+    "dark": "داكن",
+    "toggle": "التبديل بين الفاتح والداكن"
+  },
+  "lang": {
+    "label": "اللغة"
+  },
+  "chat": {
+    "greeting": "أهلاً {name}، يلا نخلّص الديون",
+    "placeholder": "اسأل دهب AI",
+    "send": "إرسال",
+    "stop": "إيقاف",
+    "failed": "المساعد مش متاح دلوقتي. جرب تاني بعد شوية.",
+    "suggestCost": "التكلفة الحقيقية لديوني كام؟",
+    "suggestFast": "إزاي أخلص بأسرع وقت؟",
+    "suggestAdd": "أضف قسط جديد",
+    "chatsEmpty": "محادثاتك هتظهر هنا",
+    "loadFailed": "مقدرناش نفتح المحادثة دي"
+  },
+  "goal": {
+    "label": "الهدف",
+    "cheapest": {
+      "title": "الأرخص",
+      "sub": "أقل تكلفة إجمالية"
+    },
+    "fastest": {
+      "title": "الأسرع",
+      "sub": "أقرب موعد للخلاص من الديون"
+    }
+  },
+  "tools": {
+    "get_financial_summary": "راجعت وضعك المالي",
+    "list_debts": "راجعت ديونك",
+    "compare_strategies": "قارنت خطط السداد",
+    "what_if": "جربت سيناريو",
+    "early_settlement": "راجعت السداد المبكر",
+    "simulate_missed_payments": "حاكيت الأقساط المتأخرة",
+    "effective_rate": "حسبت الفايدة الحقيقية",
+    "lookup_lender": "بحثت عن الجهة",
+    "propose_add_debt": "جهزت دين جديد",
+    "propose_update_debt": "جهزت تعديل",
+    "propose_remove_debt": "جهزت حذف",
+    "propose_update_profile": "جهزت تعديل بياناتك",
+    "default": "راجعت بياناتك"
+  },
+  "proposal": {
+    "add_debt": "إضافة دين",
+    "update_debt": "تعديل دين",
+    "remove_debt": "حذف دين",
+    "update_profile": "تعديل بياناتك",
+    "confirm": "تأكيد",
+    "reject": "مش دلوقتي",
+    "done": {
+      "add_debt": "تمت الإضافة",
+      "update_debt": "تم التعديل",
+      "remove_debt": "تم الحذف",
+      "update_profile": "تم التعديل"
+    },
+    "dismissed": "تم التجاهل",
+    "failed": "مقدرناش ننفذ التغيير ده",
+    "monthly": "بتدفع شهرياً",
+    "leftAfter": "المتبقي بعد المصاريف",
+    "debtFree": "هتخلص ديونك بعد",
+    "perMonthFor": "{amount} شهرياً لمدة {n} شهر",
+    "income": "الدخل الشهري",
+    "essentials": "المصاريف الأساسية",
+    "goal": "الهدف",
+    "balance": "المتبقي للسداد"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "askAi": "اسأل دهب AI",
+    "addDebt": "إضافة دين",
+    "owe": "عليك",
+    "debtsCount": "{n} ديون",
+    "payMonthly": "بتدفع شهرياً",
+    "leftAfterBills": "المتبقي بعد المصاريف",
+    "debtFreeBy": "هتخلص في",
+    "inMonths": "بعد {n} شهر",
+    "balanceOverTime": "الرصيد مع الوقت",
+    "payExtra": "ادفع زيادة كل شهر",
+    "incomeDrop": "لو الدخل قل",
+    "shortfall": "هيبقى ناقصك {amount} كل شهر",
+    "delay": "هتخلص بعد {n} شهر زيادة",
+    "incomeUsed": "نسبة الدخل للديون",
+    "risk": {
+      "low": "مريحة",
+      "medium": "مشدودة",
+      "high": "خطيرة"
+    },
+    "payOrder": "ترتيب السداد",
+    "order": {
+      "avalanche": "الأعلى تكلفة أولاً",
+      "snowball": "الأصغر دين أولاً"
+    },
+    "bestForYou": "الأنسب ليك",
+    "trueCost": "كل دين بيكلفك كام فعلاً",
+    "extra": "{amount} زيادة",
+    "perYear": "في السنة",
+    "dueSoon": "مستحق قريباً",
+    "inDays": "بعد {n} يوم",
+    "today": "النهاردة",
+    "daysLate": "متأخر {n} يوم",
+    "nothingDue": "مفيش مستحقات في الـ 60 يوم الجايين",
+    "yourDebts": "ديونك",
+    "colDebt": "الدين",
+    "colLeft": "المتبقي",
+    "colMonthly": "شهرياً",
+    "colPaid": "المسدد",
+    "settleSave": "سدده دلوقتي ووفر {amount}",
+    "pay": "تسجيل دفعة",
+    "emptyTitle": "أضف أول دين",
+    "emptyBody": "قولنا عليك كام وهنوريك بيكلفك قد إيه فعلاً وأحسن طريق تخلص بيه.",
+    "loadFailed": "مقدرناش نحمل لوحة التحكم",
+    "chartLabel": "المبلغ المتبقي شهراً بشهر لكل ترتيب سداد"
+  },
+  "debt": {
+    "addTitle": "إضافة دين",
+    "editTitle": "تعديل الدين",
+    "lender": "الجهة",
+    "otherLender": "أخرى",
+    "type": "النوع",
+    "types": {
+      "bnpl": "تقسيط",
+      "card": "كارت ائتمان",
+      "loan": "قرض شخصي",
+      "store": "ائتمان متجر"
+    },
+    "name": "اشتريت إيه؟",
+    "namePlaceholder": "آيفون 15",
+    "original": "السعر (ج.م)",
+    "monthly": "القسط الشهري",
+    "totalMonths": "عدد الشهور الكلي",
+    "monthsLeft": "الشهور المتبقية",
+    "leftToPay": "المتبقي للسداد",
+    "fees": "المصاريف المدفوعة",
+    "earlyFee": "رسوم السداد المبكر",
+    "nextDue": "تاريخ القسط الجاي",
+    "errName": "اكتب اشتريت إيه",
+    "errPositive": "اكتب مبلغ أكبر من صفر",
+    "errMonths": "اكتب عدد شهور صحيح",
+    "errLeft": "الشهور المتبقية مينفعش تزيد عن الإجمالي",
+    "errFees": "المصاريف لازم تكون أقل من السعر",
+    "errNegative": "مينفعش يكون بالسالب",
+    "errDate": "اختار تاريخ",
+    "payTitle": "تسجيل دفعة",
+    "payAmount": "المبلغ (ج.م)",
+    "payDate": "تاريخ الدفع",
+    "payTooMuch": "المبلغ أكبر من المتبقي للسداد",
+    "deleteTitle": "تحذف الدين ده؟",
+    "deleteBody": "{name} هيتحذف نهائياً.",
+    "added": "تمت إضافة {name}",
+    "updated": "تم تعديل {name}",
+    "deleted": "تم حذف الدين",
+    "paid": "تم تسجيل الدفعة",
+    "errLender": "اكتب الجهة"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "appearance": "المظهر",
+    "profile": "بياناتك",
+    "income": "الدخل الشهري (ج.م)",
+    "essentials": "المصاريف الأساسية (ج.م)",
+    "essentialsHint": "إيجار وأكل وفواتير وأي حاجة مينفعش تستغنى عنها",
+    "saved": "تم الحفظ",
+    "logout": "تسجيل الخروج",
+    "errIncome": "الدخل لازم يكون أكبر من صفر",
+    "errEssentials": "المصاريف مينفعش تكون بالسالب"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "name": "اسمك",
+    "demo": "جرب الحساب التجريبي",
+    "toRegister": "جديد هنا؟ أنشئ حساب",
+    "toLogin": "عندك حساب؟ سجل دخول",
+    "tagline": "اعرف أقساطك بتكلفك قد إيه فعلاً وأحسن طريقة تخلص منها.",
+    "errEmail": "اكتب بريد إلكتروني صحيح",
+    "errPassword": "استخدم 8 حروف على الأقل",
+    "errName": "اكتب اسمك"
+  },
+  "onboarding": {
+    "title": "يلا نجهز حسابك",
+    "step": "الخطوة {n} من 2",
+    "incomeTitle": "إيه اللي داخل وإيه الثابت",
+    "goalTitle": "إيه الأهم عندك؟",
+    "next": "التالي",
+    "back": "رجوع",
+    "finish": "ابدأ"
+  },
+  "errors": {
+    "generic": "حصلت مشكلة. جرب تاني.",
+    "network": "مش قادرين نوصل للسيرفر. اتأكد من الاتصال."
+  }
+}

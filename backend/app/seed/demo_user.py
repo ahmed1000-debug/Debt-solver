@@ -6,7 +6,7 @@ from app.core.security import hash_password
 from app.modules.auth.models import User
 from app.modules.profile.models import Profile
 
-DEMO_EMAIL = "demo@debtsolver.local"
+DEMO_EMAIL = "demo@debtsolver.dev"
 DEMO_PASSWORD = "demo1234"
 
 

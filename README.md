@@ -23,6 +23,21 @@ uv venv && uv pip install -e ".[dev]"
 .venv/bin/alembic upgrade head       # create tables (dev also auto-creates them)
 ```
 
+### Frontend
+
+```bash
+cd frontend
+cp .env.example .env     # VITE_API_URL, default http://localhost:8000
+npm install
+npm run dev              # http://localhost:5173
+npm test                 # unit tests (vitest)
+npm run build            # type-check + production build
+```
+
+Vue 3, Vite, TypeScript, Pinia, Vue Router, vue-i18n (Arabic default, English), Tailwind 4 and
+ECharts. `docker compose up` also starts it. Log in with the demo account
+(`demo@debtsolver.dev` / `demo1234`, created by the seed command) or register.
+
 ## Environment
 
 | Variable | Purpose |
@@ -69,5 +84,22 @@ user message -> AdvisorAgent loop -> LLMClient (OpenAI SDK, Gemini by default)
 ## Endpoints
 
 `/auth/*`, `/profile`, `/debts`, `/lenders`, `/plans/{summary,strategies,what-if,early-settlement}`,
-`/advisor/{chat,conversations/{id},proposals/{id}/confirm|reject}`, `/health`.
+`/advisor/{chat,conversations,conversations/{id},proposals/{id}/confirm|reject}`, `/health`.
 Errors use one shape: `{"error": {"code", "message"}}`.
+
+## Frontend structure
+
+```
+frontend/src/
+  api/          one small module per backend area + the fetch/SSE client
+  stores/       Pinia: auth, profile, debts, plan, advisor (chat), ui (theme, language)
+  composables/  formatting, toasts, dashboard data, click-outside, media query
+  components/   ui (kit), layout (sidebar, top bar), advisor (chat), dashboard, debts
+  views/        Chat, Dashboard, Settings, Login, Onboarding
+  i18n/         ar.json, en.json
+  styles/       tokens.css (all colors, light and dark), base.css
+```
+
+Rules: components never call `fetch` (stores and `api/` do); every color comes from
+`tokens.css`; every string comes from `i18n/`; layout uses logical properties so Arabic
+(right-to-left) works without separate styles.

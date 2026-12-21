@@ -20,7 +20,7 @@ DEMO_USER_ID = 1
 class DemoUser:
     """Stand-in returned while AUTH_DISABLED=true. Has the fields others use."""
     id: int = DEMO_USER_ID
-    email: str = "demo@debtsolver.local"
+    email: str = "demo@debtsolver.dev"
     name: str = "Demo User"
     language: str = "ar"
 

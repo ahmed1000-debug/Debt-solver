@@ -92,6 +92,16 @@ The agent loop has a maximum number of steps per turn.
 3. `/advisor/chat` request gains `goal`.
 4. `/plans/*` requests gain an optional `goal`.
 
-## 7. Out of scope
+## 7. Frontend decisions
+
+- Pages: chat (home), dashboard, settings, plus login and onboarding. The plan's separate Debts and Plan pages live inside the dashboard (debt table with add, edit, pay, delete; payoff chart with what-if sliders).
+- The chat input docks to the bottom after the first message and only the message list scrolls (no scrollbar). The goal picker is plain text until opened; only the open state is highlighted.
+- One font family: Lora, with Noto Naskh Arabic as the Arabic fallback. Palette: navy and gold on warm neutrals.
+- Plain wording instead of finance jargon (for example "Left after bills", "Income used for debt").
+- No mock layer: the backend, its seed data and its `FakeLLM` already cover offline work.
+- Added endpoint for the sidebar: `GET /advisor/conversations` returns the newest chats with a title taken from the first question.
+- Phones always get the icon-only sidebar; there is no drawer yet.
+
+## 8. Out of scope
 
 PDF export, consolidation and refinance comparison, gam'iyya support. Frontend work starts after the backend.

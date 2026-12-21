@@ -6,7 +6,7 @@ from app.core.config import settings
 from app.core.deps import get_current_user, get_db
 from app.core.errors import AppError
 from app.modules.advisor.llm import LLMClient, OpenAICompatibleClient
-from app.modules.advisor.schemas import ChatIn, MessageOut
+from app.modules.advisor.schemas import ChatIn, ConversationOut, MessageOut
 from app.modules.advisor.service import AdvisorService
 
 router = APIRouter(prefix="/advisor", tags=["advisor"])
@@ -30,6 +30,11 @@ def chat(data: ChatIn, advisor: AdvisorService = Depends(get_advisor_service)):
         advisor.chat(data), media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.get("/conversations", response_model=list[ConversationOut])
+def conversations(advisor: AdvisorService = Depends(get_advisor_service)):
+    return advisor.conversations()
 
 
 @router.get("/conversations/{conversation_id}", response_model=list[MessageOut])

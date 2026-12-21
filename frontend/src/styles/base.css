@@ -1,0 +1,55 @@
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+/* Scrolls without showing a scrollbar (the chat). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft gold glow behind the first-message screen. */
+.gold-glow {
+  background:
+    radial-gradient(55% 45% at 50% 62%, rgb(201 162 75 / var(--glow)), transparent 72%),
+    radial-gradient(35% 30% at 88% 92%, rgb(232 200 115 / 0.16), transparent 70%);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

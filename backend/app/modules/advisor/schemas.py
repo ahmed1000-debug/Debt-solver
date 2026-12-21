@@ -14,6 +14,12 @@ class ChatIn(BaseModel):
         default=None, description="Overrides the profile goal for this message")
 
 
+class ConversationOut(BaseModel):
+    id: int
+    title: str
+    created_at: datetime
+
+
 class MessageOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

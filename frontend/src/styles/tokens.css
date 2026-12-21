@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/* Every color the app uses lives here; components only use the utility names below. */
+@theme inline {
+  --font-sans: 'Lora Variable', 'Noto Naskh Arabic', serif;
+  --color-page: var(--page);
+  --color-side: var(--side);
+  --color-card: var(--card);
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-fg: var(--ok-fg);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-fg: var(--bad-fg);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --page: #ffffff;
+  --side: #f6f3ec;
+  --card: #ffffff;
+  --canvas: #f3f0e8;
+  --ink: #1b1d26;
+  --ink2: #555a68;
+  --muted: #858999;
+  --line: rgb(27 29 38 / 0.13);
+  --hover: rgb(27 29 38 / 0.06);
+  --active: rgb(27 29 38 / 0.09);
+  --navy: #1f2d52;
+  --gold: #c9a24b;
+  --gold-soft: rgb(201 162 75 / 0.2);
+  --gold-ink: #7a5b14;
+  --ok-bg: rgb(94 122 90 / 0.16);
+  --ok-fg: #3f5a3c;
+  --bad-bg: rgb(181 82 63 / 0.13);
+  --bad-fg: #97402f;
+  --glow: 0.3;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #161619;
+  --side: #1c1c20;
+  --card: #222226;
+  --canvas: #111113;
+  --ink: #ececf0;
+  --ink2: #adb0bc;
+  --muted: #7a7d8c;
+  --line: rgb(255 255 255 / 0.12);
+  --hover: rgb(255 255 255 / 0.07);
+  --active: rgb(255 255 255 / 0.11);
+  --navy: #a9b8d8;
+  --gold: #d4ae5a;
+  --gold-soft: rgb(212 174 90 / 0.2);
+  --gold-ink: #e8c873;
+  --ok-bg: rgb(140 185 135 / 0.18);
+  --ok-fg: #b2d6ad;
+  --bad-bg: rgb(225 120 100 / 0.18);
+  --bad-fg: #f0a596;
+  --glow: 0.34;
+}
