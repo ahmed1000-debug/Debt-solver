@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconChevronRight } from '@tabler/icons-vue'
+import { IconChevronRight, IconPaperclip } from '@tabler/icons-vue'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -21,7 +21,17 @@ const open = ref(false)
 </script>
 
 <template>
-  <div v-if="message.role === 'user'" class="flex justify-end">
+  <div v-if="message.role === 'user'" class="flex flex-col items-end gap-1.5">
+    <ul v-if="message.attachments.length" class="flex max-w-[80%] flex-wrap justify-end gap-1.5">
+      <li
+        v-for="file in message.attachments"
+        :key="file.id"
+        class="flex max-w-[200px] items-center gap-1 rounded-full bg-hover px-2.5 py-1 text-xs text-ink2"
+      >
+        <IconPaperclip :size="13" class="shrink-0" aria-hidden="true" />
+        <span class="truncate" dir="auto">{{ file.filename }}</span>
+      </li>
+    </ul>
     <p dir="auto" class="max-w-[80%] rounded-[18px] bg-active px-3.5 py-2 leading-relaxed text-ink">
       {{ message.text }}
     </p>

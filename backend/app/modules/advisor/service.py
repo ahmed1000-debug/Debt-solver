@@ -6,6 +6,7 @@ from typing import Iterator
 from sqlalchemy.orm import Session
 
 from app.modules.advisor.agent import AdvisorAgent
+from app.modules.advisor.attachments import AttachmentService, attachment_context
 from app.modules.advisor.conversations import ConversationStore
 from app.modules.advisor.events import (
     DoneEvent, ProposalEvent, TokenEvent, ToolEvent, ToolRecord, encode_sse,
@@ -31,6 +32,7 @@ class AdvisorService:
         self._store = ConversationStore(db, user_id)
         self._proposals = ProposalService(db, user_id)
         self._agent = AdvisorAgent(llm, default_registry())
+        self._attachments = AttachmentService(db, user_id, llm)
         self._titles = TitleWriter(llm)
         self._new_title: str | None = None
 
@@ -40,19 +42,28 @@ class AdvisorService:
         Ownership of the conversation is checked here, before any streaming begins, so a
         bad request still gets a normal error response.
         """
+        files = self._attachments.pending(data.attachment_ids)
         conversation = self._store.get_or_create(data.conversation_id)
         history = self._store.history_for_llm(conversation.id)
-        self._store.add_message(conversation.id, "user", data.message)
-        return self._stream(conversation.id, data, history)
+        message = self._store.add_message(conversation.id, "user", data.message)
+        self._attachments.claim(files, message.id)
+        return self._stream(conversation.id, data, history, attachment_context(files))
 
-    def _stream(self, conversation_id: int, data: ChatIn, history: list[dict]) -> Iterator[str]:
+    def _stream(self, conversation_id: int, data: ChatIn, history: list[dict],
+                files_text: str) -> Iterator[str]:
         try:
-            yield from self._answer(conversation_id, data, history)
+            yield from self._answer(conversation_id, data, history, files_text)
         except Exception:  # the stream is already open, so report instead of raising
             log.exception("Advisor turn failed")
             yield encode_sse("error", {"code": "advisor_failed",
                                        "message": "The assistant is unavailable right now."})
         yield encode_sse("done", {"conversation_id": conversation_id, "title": self._new_title})
+
+    def upload(self, filename: str, data: bytes):
+        return self._attachments.add(filename, data)
+
+    def remove_upload(self, attachment_id: int) -> None:
+        self._attachments.remove(attachment_id)
 
     def conversations(self) -> list[dict]:
         return self._store.summaries()
@@ -67,7 +78,8 @@ class AdvisorService:
     def reject(self, proposal_id: int) -> None:
         self._proposals.reject(proposal_id)
 
-    def _answer(self, conversation_id: int, data: ChatIn, history: list[dict]) -> Iterator[str]:
+    def _answer(self, conversation_id: int, data: ChatIn, history: list[dict],
+                files_text: str) -> Iterator[str]:
         language = data.language or detect_language(data.message)
         goal = data.goal or load_user_data(self._db, self._user_id).goal
         ctx = ToolContext(
@@ -75,8 +87,8 @@ class AdvisorService:
             plans=PlanService(self._db, self._user_id), proposals=self._proposals,
         )
         messages = [{"role": "system", "content": build_system_prompt(language, goal)},
-                    *history, {"role": "user", "content": data.message}]
-        known_text = [m["content"] for m in history] + [data.message]
+                    *history, {"role": "user", "content": data.message + files_text}]
+        known_text = [m["content"] for m in history] + [data.message + files_text]
         for event in self._agent.run(messages, ctx, language, known_text):
             if isinstance(event, TokenEvent):
                 yield encode_sse("token", {"text": event.text})

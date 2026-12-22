@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError
+from app.modules.advisor.attachments import attachment_context
 from app.modules.advisor.models import Conversation, Message
 
 HISTORY_LIMIT = 30  # most recent messages replayed to the model
@@ -66,4 +67,6 @@ class ConversationStore:
 
     def history_for_llm(self, conversation_id: int) -> list[dict]:
         recent = self.visible_messages(conversation_id)[-HISTORY_LIMIT:]
-        return [{"role": m.role, "content": m.content} for m in recent]
+        return [{"role": m.role,
+                 "content": m.content + (attachment_context(m.attachments) if m.role == "user" else "")}
+                for m in recent]

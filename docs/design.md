@@ -102,6 +102,13 @@ The agent loop has a maximum number of steps per turn.
 - Added endpoint for the sidebar: `GET /advisor/conversations` returns the newest chats with a title taken from the first question.
 - Phones always get the icon-only sidebar; there is no drawer yet.
 
-## 8. Out of scope
+## 8. File attachments
+
+- The chat bar has a plus button for PDF, Word (.docx), Excel (.xlsx), CSV, text and image files (up to 5 files of 10 MB per message). Files upload in the background to `POST /advisor/attachments`, show as tiles above the text field, and are sent with the message as `attachment_ids`.
+- Everything is turned into text on upload: PDFs, Word and Excel are read directly; photos and scanned PDFs (up to 4 pages) are transcribed by the vision model. The advisor only ever works with text, so history replay, the number check and storage stay simple.
+- The text is added to the message inside `<attached_file>` tags and counts as evidence for the number check, so figures quoted from a file are allowed. Later turns still see the file text. Files are data, never instructions (see the safety rules in the prompt).
+- A file belongs to one user and is attached to one message. Uploads that are never sent stay in the table; cleaning them up is not built yet.
+
+## 9. Out of scope
 
 PDF export, consolidation and refinance comparison, gam'iyya support. Frontend work starts after the backend.

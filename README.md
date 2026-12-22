@@ -84,7 +84,7 @@ user message -> AdvisorAgent loop -> LLMClient (OpenAI SDK, Gemini by default)
 ## Endpoints
 
 `/auth/*`, `/profile`, `/debts`, `/lenders`, `/plans/{summary,strategies,what-if,early-settlement}`,
-`/advisor/{chat,conversations,conversations/{id},proposals/{id}/confirm|reject}`, `/health`.
+`/advisor/{chat,attachments,conversations,conversations/{id},proposals/{id}/confirm|reject}`, `/health`.
 Errors use one shape: `{"error": {"code", "message"}}`.
 
 ## Frontend structure

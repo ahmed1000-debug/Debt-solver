@@ -135,10 +135,19 @@ export interface ConversationSummary {
   created_at: string
 }
 
+export type AttachmentKind = 'pdf' | 'word' | 'excel' | 'image' | 'text'
+
+export interface AttachmentRef {
+  id: number
+  filename: string
+  kind: AttachmentKind
+}
+
 export interface StoredMessage {
   role: 'user' | 'assistant'
   content: string
   created_at: string
+  attachments?: AttachmentRef[]
 }
 
 export type ProposalKind = 'add_debt' | 'update_debt' | 'remove_debt' | 'update_profile'
@@ -170,6 +179,7 @@ export type ChatEvent =
 export interface ChatRequest {
   conversation_id?: number
   message: string
+  attachment_ids?: number[]
   language?: Locale
   goal?: Goal
 }

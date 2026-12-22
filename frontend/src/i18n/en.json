@@ -42,7 +42,13 @@
     "loadFailed": "Couldn't open this chat",
     "working": "Thinking…",
     "steps": "Steps taken",
-    "checks": "Checked 1 thing | Checked {n} things"
+    "checks": "Checked 1 thing | Checked {n} things",
+    "attach": "Add files",
+    "attachments": "Attached files",
+    "removeFile": "Remove {name}",
+    "tooManyFiles": "You can attach up to {n} files",
+    "fileTooLarge": "Files can be up to 10 MB",
+    "readFiles": "Please read the attached file and tell me what matters for my debts."
   },
   "goal": {
     "label": "Goal",

@@ -65,7 +65,13 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   return (response.status === 204 ? undefined : await response.json()) as T
 }
 
+async function upload<T>(path: string, form: FormData): Promise<T> {
+  const response = await send(path, { method: 'POST', headers: headers(false), body: form })
+  return (await response.json()) as T
+}
+
 export const api = {
+  upload,
   get: <T>(path: string) => request<T>('GET', path),
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, body ?? {}),
   put: <T>(path: string, body: unknown) => request<T>('PUT', path, body),

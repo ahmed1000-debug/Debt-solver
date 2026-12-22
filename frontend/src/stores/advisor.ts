@@ -5,7 +5,7 @@ import { advisorApi } from '@/api/advisor'
 import { ApiError } from '@/api/client'
 import { useDebtsStore } from '@/stores/debts'
 import { useProfileStore } from '@/stores/profile'
-import type { ConversationSummary, Goal, Proposal } from '@/types/api'
+import type { AttachmentRef, ConversationSummary, Goal, Proposal } from '@/types/api'
 
 export type ProposalStatus = 'pending' | 'working' | 'confirmed' | 'rejected' | 'failed'
 
@@ -22,12 +22,13 @@ export interface ChatMessage {
   proposals: ProposalState[]
   streaming: boolean
   failed: boolean
+  attachments: AttachmentRef[]
 }
 
 let nextMessageId = 1
 
 function newMessage(role: ChatMessage['role'], text = ''): ChatMessage {
-  return { id: nextMessageId++, role, text, tools: [], proposals: [], streaming: false, failed: false }
+  return { id: nextMessageId++, role, text, tools: [], proposals: [], streaming: false, failed: false, attachments: [] }
 }
 
 export const useAdvisorStore = defineStore('advisor', () => {
@@ -64,7 +65,11 @@ export const useAdvisorStore = defineStore('advisor', () => {
     cancel()
     const stored = await advisorApi.history(id)
     conversationId.value = id
-    messages.value = stored.map((m) => newMessage(m.role, m.content))
+    messages.value = stored.map((m) => {
+      const message = newMessage(m.role, m.content)
+      message.attachments = m.attachments ?? []
+      return message
+    })
   }
 
   function cancel(): void {
@@ -73,11 +78,13 @@ export const useAdvisorStore = defineStore('advisor', () => {
   }
 
   /** Send a question and fill in the assistant's reply as it streams. */
-  async function send(text: string): Promise<void> {
+  async function send(text: string, files: AttachmentRef[] = []): Promise<void> {
     const question = text.trim()
     if (!question || streaming.value) return
 
-    messages.value.push(newMessage('user', question))
+    const asked = newMessage('user', question)
+    asked.attachments = files
+    messages.value.push(asked)
     const reply = newMessage('assistant')
     reply.streaming = true
     messages.value.push(reply)
@@ -87,7 +94,12 @@ export const useAdvisorStore = defineStore('advisor', () => {
     controller = new AbortController()
     try {
       for await (const event of advisorApi.chat(
-        { conversation_id: conversationId.value ?? undefined, message: question, goal: goal.value },
+        {
+          conversation_id: conversationId.value ?? undefined,
+          message: question,
+          attachment_ids: files.map((file) => file.id),
+          goal: goal.value,
+        },
         controller.signal,
       )) {
         if (event.event === 'token') live.text += event.data.text

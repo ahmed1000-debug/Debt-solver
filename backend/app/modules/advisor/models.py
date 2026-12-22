@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
 
@@ -28,6 +28,22 @@ class Message(Base):
     role: Mapped[str] = mapped_column(String(10))  # 'user' | 'assistant' | 'tool'
     content: Mapped[str] = mapped_column(Text)
     tool_calls: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    attachments: Mapped[list["Attachment"]] = relationship(viewonly=True, order_by="Attachment.id")
+
+
+class Attachment(Base):
+    """A file the user uploaded, kept as the text the advisor reads from it."""
+
+    __tablename__ = "attachments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    # Set when the user sends a message with this file; until then it is only uploaded.
+    message_id: Mapped[int | None] = mapped_column(ForeignKey("messages.id"), index=True, nullable=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    kind: Mapped[str] = mapped_column(String(10))  # pdf | word | excel | image | text
+    text: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
