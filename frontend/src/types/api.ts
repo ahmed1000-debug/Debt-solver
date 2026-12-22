@@ -165,7 +165,7 @@ export type ChatEvent =
   | { event: 'tool'; data: { name: string } }
   | { event: 'proposal'; data: Proposal }
   | { event: 'error'; data: { code: string; message: string } }
-  | { event: 'done'; data: { conversation_id: number } }
+  | { event: 'done'; data: { conversation_id: number; title?: string | null } }
 
 export interface ChatRequest {
   conversation_id?: number

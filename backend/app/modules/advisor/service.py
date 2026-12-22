@@ -16,6 +16,7 @@ from app.modules.advisor.models import Message
 from app.modules.advisor.prompts import build_system_prompt
 from app.modules.advisor.proposals import ProposalService
 from app.modules.advisor.schemas import ChatIn
+from app.modules.advisor.titles import TitleWriter
 from app.modules.advisor.tools import ToolContext, default_registry
 from app.modules.plans.loader import load_user_data
 from app.modules.plans.service import PlanService
@@ -30,6 +31,8 @@ class AdvisorService:
         self._store = ConversationStore(db, user_id)
         self._proposals = ProposalService(db, user_id)
         self._agent = AdvisorAgent(llm, default_registry())
+        self._titles = TitleWriter(llm)
+        self._new_title: str | None = None
 
     def chat(self, data: ChatIn) -> Iterator[str]:
         """Start a turn and return its Server-Sent Events: token, tool, proposal, done.
@@ -49,7 +52,7 @@ class AdvisorService:
             log.exception("Advisor turn failed")
             yield encode_sse("error", {"code": "advisor_failed",
                                        "message": "The assistant is unavailable right now."})
-        yield encode_sse("done", {"conversation_id": conversation_id})
+        yield encode_sse("done", {"conversation_id": conversation_id, "title": self._new_title})
 
     def conversations(self) -> list[dict]:
         return self._store.summaries()
@@ -83,6 +86,16 @@ class AdvisorService:
                 yield encode_sse("proposal", event.proposal)
             elif isinstance(event, DoneEvent):
                 self._save_turn(conversation_id, event)
+                self._name_new_chat(conversation_id, data.message, event.content)
+
+    def _name_new_chat(self, conversation_id: int, question: str, answer: str) -> None:
+        """Give a chat its title after its first answer; later turns keep it."""
+        if self._store.get(conversation_id).title:
+            return
+        title = self._titles.write(question, answer)
+        if title:
+            self._store.set_title(conversation_id, title)
+            self._new_title = title
 
     def _save_turn(self, conversation_id: int, done: DoneEvent) -> None:
         for record in done.tool_log:

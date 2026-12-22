@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconEdit, IconLayoutDashboard, IconLayoutSidebar, IconSettings } from '@tabler/icons-vue'
+import { IconCalendarEvent, IconEdit, IconLayoutDashboard, IconLayoutSidebar, IconSettings } from '@tabler/icons-vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -65,6 +65,13 @@ const initial = computed(() => auth.user?.name?.charAt(0).toUpperCase() ?? '?')
       :icon="IconLayoutDashboard"
       :label="t('nav.dashboard')"
       :active="route.name === 'dashboard'"
+      :collapsed="collapsed"
+    />
+    <SidebarNavItem
+      :to="{ name: 'calendar' }"
+      :icon="IconCalendarEvent"
+      :label="t('nav.calendar')"
+      :active="route.name === 'calendar'"
       :collapsed="collapsed"
     />
 

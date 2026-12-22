@@ -58,3 +58,10 @@ def test_language_detection_falls_back_to_the_default_when_unclear():
 def test_headings_bold_numbering_and_labels_are_not_figures():
     text = "### 3. Timeline\n**2. Pay Debt #3 first**\nStep 4: relax\nخطوة ٥ بعدها\nTotal 300"
     assert extract_numbers(text) == [300.0]
+
+
+def test_clean_title_strips_quotes_markdown_and_extra_lines():
+    from app.modules.advisor.titles import clean_title
+    assert clean_title('  **"Paying off my card."**\nmore') == "Paying off my card"
+    assert clean_title("") == ""
+    assert len(clean_title("x" * 200)) == 50

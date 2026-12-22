@@ -150,3 +150,27 @@ def test_provider_extra_content_on_tool_calls_is_echoed_back(client, user, use_l
     chat(client, headers, "list them")
     echoed = llm.requests[1]["messages"][-2]["tool_calls"][0]
     assert echoed["extra_content"] == signature
+
+
+def test_first_answer_names_the_chat_and_later_turns_keep_the_name(client, user, use_llm):
+    _, headers, _ = user
+    llm = use_llm([say("Pay the card first."), say('"Paying off my card"\nextra line')])
+    events = chat(client, headers, "which debt first?")
+    done = events[-1][1]
+    assert done["title"] == "Paying off my card"
+    listed = client.get("/advisor/conversations", headers=headers).json()
+    assert listed[0]["title"] == "Paying off my card"
+
+    use_llm([say("Sure.")])  # no title reply scripted: a second turn must not ask for one
+    again = chat(client, headers, "thanks", conversation_id=done["conversation_id"])
+    assert again[-1][1]["title"] is None
+    assert len(llm.requests) == 2
+
+
+def test_a_failed_title_falls_back_to_the_first_question(client, user, use_llm):
+    _, headers, _ = user
+    use_llm([say("Hello!")])  # the title call finds no scripted reply and fails
+    events = chat(client, headers, "my first question")
+    assert events[-1][1]["title"] is None
+    assert answer_text(events) == "Hello!"
+    assert client.get("/advisor/conversations", headers=headers).json()[0]["title"] == "my first question"

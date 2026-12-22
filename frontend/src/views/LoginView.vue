@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 
 import BaseButton from '@/components/ui/BaseButton.vue'
 import BaseInput from '@/components/ui/BaseInput.vue'
+import SegmentedControl from '@/components/ui/SegmentedControl.vue'
 import { useErrorMessage } from '@/composables/useErrorMessage'
 import { useAuthStore } from '@/stores/auth'
 
@@ -18,13 +19,17 @@ const router = useRouter()
 const auth = useAuthStore()
 const messageFor = useErrorMessage()
 
-const registering = ref(false)
+const mode = ref<'login' | 'register'>('login')
+const registering = computed(() => mode.value === 'register')
+const modes = computed(() => [
+  { value: 'login' as const, label: t('auth.login') },
+  { value: 'register' as const, label: t('auth.register') },
+])
 const form = reactive({ name: '', email: '', password: '' })
 const errors = ref<Partial<Record<'name' | 'email' | 'password', string>>>({})
 const formError = ref('')
 const busy = ref(false)
 
-const title = computed(() => t(registering.value ? 'auth.register' : 'auth.login'))
 
 function validate(): boolean {
   const found: typeof errors.value = {}
@@ -62,16 +67,15 @@ const useDemo = () => run(() => auth.login(DEMO_EMAIL, DEMO_PASSWORD))
 </script>
 
 <template>
-  <form novalidate class="flex flex-col gap-3" @submit.prevent="submit">
-    <h2 class="text-lg font-bold text-ink">{{ title }}</h2>
+  <form novalidate class="flex flex-col gap-3.5" @submit.prevent="submit">
+    <SegmentedControl v-model="mode" :options="modes" :label="t('auth.login')" class="mb-1 w-full [&>button]:flex-1" />
     <BaseInput v-if="registering" v-model="form.name" :label="t('auth.name')" autocomplete="name" :error="errors.name" />
     <BaseInput v-model="form.email" type="email" :label="t('auth.email')" autocomplete="email" :error="errors.email" />
     <BaseInput v-model="form.password" type="password" :label="t('auth.password')" :autocomplete="registering ? 'new-password' : 'current-password'" :error="errors.password" />
     <p v-if="formError" class="text-sm text-bad-fg" role="alert">{{ formError }}</p>
-    <BaseButton type="submit" variant="primary" block :loading="busy">{{ title }}</BaseButton>
-    <BaseButton block :loading="busy" @click="useDemo">{{ t('auth.demo') }}</BaseButton>
-    <button type="button" class="text-center text-sm text-ink2 hover:text-ink" @click="registering = !registering">
-      {{ t(registering ? 'auth.toLogin' : 'auth.toRegister') }}
+    <BaseButton type="submit" variant="primary" block :loading="busy">{{ t(registering ? 'auth.register' : 'auth.login') }}</BaseButton>
+    <button type="button" class="text-center text-sm text-ink2 hover:text-ink" :disabled="busy" @click="useDemo">
+      {{ t('auth.demo') }}
     </button>
   </form>
 </template>

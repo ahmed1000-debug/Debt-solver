@@ -48,6 +48,12 @@ export const useAdvisorStore = defineStore('advisor', () => {
     conversations.value = await advisorApi.conversations()
   }
 
+  /** Show a freshly written title at once; the list refetch that follows confirms it. */
+  function renameConversation(id: number, title: string): void {
+    const known = conversations.value.find((conversation) => conversation.id === id)
+    if (known) known.title = title
+  }
+
   function reset(): void {
     cancel()
     conversationId.value = null
@@ -89,7 +95,10 @@ export const useAdvisorStore = defineStore('advisor', () => {
         else if (event.event === 'proposal')
           live.proposals.push({ proposal: event.data, status: 'pending' })
         else if (event.event === 'error') live.failed = true
-        else if (event.event === 'done') conversationId.value = event.data.conversation_id
+        else if (event.event === 'done') {
+          conversationId.value = event.data.conversation_id
+          if (event.data.title) renameConversation(event.data.conversation_id, event.data.title)
+        }
       }
     } catch (error) {
       const stopped = error instanceof DOMException && error.name === 'AbortError'

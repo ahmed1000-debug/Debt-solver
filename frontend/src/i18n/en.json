@@ -5,7 +5,8 @@
     "chats": "Chats",
     "settings": "Settings",
     "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar"
+    "expand": "Expand sidebar",
+    "calendar": "Calendar"
   },
   "common": {
     "egp": "EGP",
@@ -205,7 +206,9 @@
     "tagline": "See what your installments really cost and find the best way out.",
     "errEmail": "Enter a valid email",
     "errPassword": "Use at least 8 characters",
-    "errName": "Enter your name"
+    "errName": "Enter your name",
+    "heroTitle": "Pay off your debts, smartly.",
+    "heroBody": "See what every installment really costs and get a clear plan to be debt-free."
   },
   "onboarding": {
     "title": "Let's set things up",
@@ -219,5 +222,23 @@
   "errors": {
     "generic": "Something went wrong. Try again.",
     "network": "Can't reach the server. Check your connection."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "today": "Today",
+    "week": "Week",
+    "month": "Month",
+    "view": "Calendar view",
+    "prev": "Previous",
+    "next": "Next",
+    "dueThisWeek": "Due this week",
+    "nothing": "Nothing due",
+    "priority": "Pay in this order",
+    "cheapestHint": "Highest cost first, to pay the least overall",
+    "fastestHint": "Smallest debt first, to be debt-free sooner",
+    "payFirst": "Pay first",
+    "noDebts": "No active debts yet.",
+    "left": "Left",
+    "perMonth": "Per month"
   }
 }

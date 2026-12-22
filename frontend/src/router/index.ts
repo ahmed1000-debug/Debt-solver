@@ -20,6 +20,7 @@ export const router = createRouter({
     { path: '/', name: 'chat', component: () => import('@/views/ChatView.vue'), meta: { layout: 'app' } },
     { path: '/c/:id(\\d+)', name: 'conversation', component: () => import('@/views/ChatView.vue'), meta: { layout: 'app' } },
     { path: '/dashboard', name: 'dashboard', component: () => import('@/views/DashboardView.vue'), meta: { layout: 'app', compactSidebar: true } },
+    { path: '/calendar', name: 'calendar', component: () => import('@/views/CalendarView.vue'), meta: { layout: 'app', compactSidebar: true } },
     { path: '/settings', name: 'settings', component: () => import('@/views/SettingsView.vue'), meta: { layout: 'app' } },
     { path: '/:pathMatch(.*)*', redirect: { name: 'chat' } },
   ],

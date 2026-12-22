@@ -37,8 +37,12 @@ class ConversationStore:
         self._db.commit()
         return message
 
+    def set_title(self, conversation_id: int, title: str) -> None:
+        self.get(conversation_id).title = title
+        self._db.commit()
+
     def summaries(self, limit: int = SUMMARY_LIMIT) -> list[dict]:
-        """The user's newest chats, each titled by its first question."""
+        """The user's newest chats, titled by the model (or by the first question as a fallback)."""
         query = (select(Conversation).where(Conversation.user_id == self._user_id)
                  .order_by(Conversation.id.desc()).limit(limit))
         result = []
@@ -48,7 +52,7 @@ class ConversationStore:
                 .where(Message.conversation_id == conversation.id, Message.role == "user")
                 .order_by(Message.id).limit(1))
             if first:  # chats that never got a message are not worth listing
-                result.append({"id": conversation.id, "title": first[:TITLE_LENGTH],
+                result.append({"id": conversation.id, "title": conversation.title or first[:TITLE_LENGTH],
                                "created_at": conversation.created_at})
         return result
 
