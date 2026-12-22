@@ -38,7 +38,10 @@
     "suggestFast": "What's the fastest way out?",
     "suggestAdd": "Add a new installment",
     "chatsEmpty": "Your chats will show up here",
-    "loadFailed": "Couldn't open this chat"
+    "loadFailed": "Couldn't open this chat",
+    "working": "Thinking…",
+    "steps": "Steps taken",
+    "checks": "Checked 1 thing | Checked {n} things"
   },
   "goal": {
     "label": "Goal",

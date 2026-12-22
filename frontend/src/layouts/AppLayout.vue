@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
+import DuckDefs from '@/components/advisor/DuckDefs.vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useAdvisorStore } from '@/stores/advisor'
@@ -30,6 +31,7 @@ const background = computed(() => {
 
 <template>
   <div class="flex h-dvh overflow-hidden bg-page text-ink">
+    <DuckDefs />
     <AppSidebar :collapsed="collapsed" @toggle="toggleSidebar" />
     <main :class="['flex min-h-0 min-w-0 flex-1 flex-col', background]">
       <div class="flex min-h-0 flex-1 flex-col"><slot /></div>
